@@ -19,7 +19,9 @@ justify-content:center;
 align-items:center;
 text-align:center;
 padding:20px;
-background:linear-gradient(135deg,#ff4f81,#ff8fb1);
+background:linear-gradient(135deg,#ff4f81,#ff2f6d,#ff8fb1);
+background-size:200% 200%;
+animation:gradientMove 8s ease infinite;
 color:white;
 }
 
@@ -122,6 +124,39 @@ align-items:center;
 
 .card{
 width:90%;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:all 0.8s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+.icon{
+font-size:40px;
+color:#ff2f6d;
+margin-bottom:15px;
+}
+
+@keyframes gradientMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
 }
 
 }

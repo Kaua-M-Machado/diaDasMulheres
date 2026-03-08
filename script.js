@@ -1,11 +1,19 @@
-const cards = document.querySelectorAll(".card");
+function revealElements(){
 
-cards.forEach(card => {
-card.addEventListener("mouseenter", () => {
-card.style.transform = "translateY(-10px) scale(1.03)";
-});
+const reveals = document.querySelectorAll(".reveal");
 
-card.addEventListener("mouseleave", () => {
-card.style.transform = "translateY(0) scale(1)";
-});
-});
+for(let i = 0; i < reveals.length; i++){
+
+const windowHeight = window.innerHeight;
+const elementTop = reveals[i].getBoundingClientRect().top;
+const elementVisible = 100;
+
+if(elementTop < windowHeight - elementVisible){
+reveals[i].classList.add("active");
+}
+
+}
+
+}
+
+window.addEventListener("scroll", revealElements);
